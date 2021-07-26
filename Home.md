@@ -1,0 +1,3 @@
+# Secure Coding Best Practice
+
+As cyber security risks steadily increase, application security has become an absolute necessity. That means secure coding practices must be part of every developer’s skill set. How you write code, and the steps you take to update and monitor it, have a big impact on your applications, your organization, and your ability to do your job well. This guide will give you practical tips in using secure coding best practices.
