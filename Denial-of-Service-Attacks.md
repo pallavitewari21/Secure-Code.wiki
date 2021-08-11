@@ -18,7 +18,7 @@ If you web-site is build to scale, it will be better able to handle high-traffic
 
 •Caching commonly accessed resources in-memory or on-disk to reduce database access.
 
-•Setting the Cache-Control header on rarely-changing resources, so browsers do not request them each time a page is viewed.
+•Setting the **Cache-Control** header on rarely-changing resources, so browsers do not request them each time a page is viewed.
 
 •Executing long-running processes (like accessing APIs or sending emails) in an asynchronous job queue, rather than in the web-process itself.
 
@@ -28,7 +28,8 @@ If you web-site is build to scale, it will be better able to handle high-traffic
 
 •Implementing web-page analytics so you can detect high-traffic periods and respond accordingly.
 
-Further reading
+## Further reading
+
 • https://www.netsparker.com/blog/web-security/application-level-denial-service-guide/?utm_source=hacksplaining&utm_medium=post&utm_campaign=articlelink
 
 • https://krebsonsecurity.com/2016/10/hacked-cameras-dvrs-powered-todays-massive-internet-outage/
