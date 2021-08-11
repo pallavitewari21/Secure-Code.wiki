@@ -157,7 +157,7 @@ Here is an example that starts a process with a modified working directory. The 
 1.	Many developers believe text fields are the only areas for data validation. This is an incorrect assumption. Any external input must be data validated:
 
 2.	Text fields, List boxes, radio buttons, check boxes, cookies, HTTP header data, HTTP post data, hidden fields, parameter names and parameter values. … This is not an exhaustive list.
-[-](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png)
+![https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png](PIC)
 
 3.	“Process to process” or “entity-to-entity” communication must be investigated also. Any code that communicates with an upstream or downstream process and accepts input from it must be reviewed.
 
