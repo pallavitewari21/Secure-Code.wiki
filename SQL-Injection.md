@@ -1,8 +1,9 @@
 SQL Injection is a type of injection attack. Injection attacks occur when maliciously crafted inputs are submitted by an attacker, causing an application to perform an unintended action. Because of the ubiquity of SQL databases, SQL injection is one of the most common types of attack on the internet.
 
-<img src="https://github.optum.com/ptewari1/Images/blob/master/SQLI.png" width="600">
-
-
+<b>RISKS:</b>
+| <b>Prevalence </b>  | <b>Exploitability </b> | <b>Exploitability </b> |
+| ------------------- | ---------------------- | ---------------------- |
+|      Occasional     |     Medium to High     |       Devastating      |
 
 <b>What’s the worst thing that could happen when you suffer a SQL injection attack?</b>
 
