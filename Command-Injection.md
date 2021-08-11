@@ -245,7 +245,7 @@ Most of the out-of-box source code/assembly analyzers would (and some wouldn't!)
 11.	And here we see at level medium security (commandi_check1) they are doing string replacing. So If I use & or ; it is supposed to replace it with empty string. Then in the check_2, we see it uses the php function escapeshellcmd. Following characters are preceded by a backslash: &#;`|*?~<>^()[]{}$\, \x0A and \xFF. ' and " are escaped only if they are not paired. In Windows, all these characters plus % and ! are replaced by a space instead. 
 
 
-### **More command injection: **
+### More command injection:
 1.	So here we are presented with an input box asking us to put in an ip address. Putting in localhost and submitted shows us that it is pinging the localhost address, therefore we know its calling on a system shell
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection6.png?raw=true)
 
