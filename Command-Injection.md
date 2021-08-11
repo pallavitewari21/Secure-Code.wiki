@@ -55,29 +55,29 @@ http://example.com/ping.php?address=8.8.8.8%26dir
 
 The shell_exec function executes the following OS command: ping -n 3 8.8.8.8&dir. The & symbol in Windows separates OS commands. As a result, the vulnerable application executes an additional command (dir) and displays the command output (directory listing) on-screen:
 
-<b>Pinging 8.8.8.8 with 32 bytes of data:</b>
+              <b>Pinging 8.8.8.8 with 32 bytes of data:</b>
 
-Reply from 8.8.8.8: bytes=32 time=30ms TTL=56
+              Reply from 8.8.8.8: bytes=32 time=30ms TTL=56
 
-Reply from 8.8.8.8: bytes=32 time=35ms TTL=56
+              Reply from 8.8.8.8: bytes=32 time=35ms TTL=56
 
-Reply from 8.8.8.8: bytes=32 time=35ms TTL=56
+              Reply from 8.8.8.8: bytes=32 time=35ms TTL=56
 
-<b>Ping statistics for 8.8.8.8:</b>
+              <b>Ping statistics for 8.8.8.8:</b>
 
-Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
+                Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
 
-<b>Approximate round trip times in milli-seconds:</b>
+              <b>Approximate round trip times in milli-seconds:</b>
 
-Minimum = 30ms, Maximum = 35ms, Average = 33ms
+                Minimum = 30ms, Maximum = 35ms, Average = 33ms
 
-Volume in drive C is OS
+              Volume in drive C is OS
 
-Volume Serial Number is 1337-8055
+              Volume Serial Number is 1337-8055
 
-Directory of C:\Users\Noob\www
+              Directory of C:\Users\Noob\www
 
-(...)
+              (...)
 
 You can use different special characters to inject an arbitrary command. The simplest and most common one for Linux is the semicolon (;) and for Windows, the ampersand (&). However, the following payloads for the ping.php script will also work:
 
