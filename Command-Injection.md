@@ -157,7 +157,6 @@ Here is an example that starts a process with a modified working directory. The 
 1.	Many developers believe text fields are the only areas for data validation. This is an incorrect assumption. Any external input must be data validated:
 
 2.	Text fields, List boxes, radio buttons, check boxes, cookies, HTTP header data, HTTP post data, hidden fields, parameter names and parameter values. … This is not an exhaustive list.
-![https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png](PIC)
 
 3.	“Process to process” or “entity-to-entity” communication must be investigated also. Any code that communicates with an upstream or downstream process and accepts input from it must be reviewed.
 
@@ -253,7 +252,7 @@ More command injection:
  
 
 2.	So what about other commands like ls and pwd?
- 
+![https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png](PIC)
 
 3.	So submitting ;ls ;pwd in the box gives the pic above where it first lists the directory then tells us what directory we are in. The semicolon is a common character used to concatenate multiple commands together in a shell. You can also try & and | as well.  Lets try something a little more malicious, lets try ;cat /etc/passwd
  
