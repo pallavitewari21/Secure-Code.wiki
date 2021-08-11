@@ -212,40 +212,55 @@ The produced array contains the executable (the first item) to call and its argu
 Most of the out-of-box source code/assembly analyzers would (and some wouldn't!) flag a Command Execution issue when they encounter the dangerous APIs; System.Diagnostics.Process.Start, java.lang.Runtime.exec. However, obviously, the calculated risk should differ. In the first example, the "command injection" is there, whereas, in the second one without any validation nor escaping what can be called as "argument injection" vulnerability exists. The risk is still there, but the severity depends on the command being called. So, the issue needs analysis. 
 
 
-Demonstration
+### Demonstration
 
 
-Example:
+**Example:**
 1.	So here we see a dns lookup page. My demo is not connected online so it wont connect to a dns server, but the idea is whatever you type in, it will do an nslookup or dig type command in the servers shell to return a dns result which it prints to the page
+
 2.	We know it is using a shell, so what if we did ;ls. In other words: nslookup www.nsa.gov; ls
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png?raw=true)
+
 3.	;pwd && cd ../../ && ls
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection1.png?raw=true)
+
 4.	Here we start by printing working directory (/app)  then we change directories to two directories up from where we are at. Then we list that directory
+
 5.	You can also utilize the reading of files using built in tools
+
 6.	;cat aim.php
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection2.png?raw=true)
+
 7.	Here we see we can read the file directly on the webpage
+
 8.	So lets take a look at the conditionals in the source code
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection3.png?raw=true)
+
 9.	Here we see they are doing different command checks for the security level you're on
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection4.png?raw=true)
+
 10.	Here we see they are taking our POST input and assigning it to $target. Then it invokes a shell_exec call to use the commandline nslookup and appends the input to it. 
  ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection5.png?raw=true)
 
 11.	And here we see at level medium security (commandi_check1) they are doing string replacing. So If I use & or ; it is supposed to replace it with empty string. Then in the check_2, we see it uses the php function escapeshellcmd. Following characters are preceded by a backslash: &#;`|*?~<>^()[]{}$\, \x0A and \xFF. ' and " are escaped only if they are not paired. In Windows, all these characters plus % and ! are replaced by a space instead. 
 
 
-More command injection: 
+### **More command injection: **
 1.	So here we are presented with an input box asking us to put in an ip address. Putting in localhost and submitted shows us that it is pinging the localhost address, therefore we know its calling on a system shell
 ![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection6.png?raw=true)
+
 2.	So what about other commands like ls and pwd?
 ![](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection7.png?raw=true)
+
 3.	So submitting ;ls ;pwd in the box gives the pic above where it first lists the directory then tells us what directory we are in. The semicolon is a common character used to concatenate multiple commands together in a shell. You can also try & and | as well.  Lets try something a little more malicious, lets try ;cat /etc/passwd
 ![](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection8.png?raw=true)
+
 4.	As we see that displays with no issue. Looking at the source code, we see that it just takes whatever gets assigned to the target value and runs it through shell_exec, no real checks going on here
 ![](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection9.png?raw=true)
+
 5.	So bumping it up a security level to medium, we can see they set a blacklist banning the use of && and ;. However as most blacklists go, there are other ways to get around it, such as the use of the pipe symbol |.  So by putting in the box:  | ls, we are able to get our injection again. This is why you should always use a whitelist over a blacklist.
+
 6.	Looking at the source for high security setting we see they have increased the blacklist
 ![](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection10.png?raw=true)
+
 7.	However, something of note, notice that there is a space after the pipe symbol. So if we go to the page and type |ls  with no spaces, we get through with no problem. 
