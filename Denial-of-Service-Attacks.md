@@ -7,7 +7,9 @@ Denial-of-service attacks are designed to make a site unavailable to regular use
 | ------------------- | ---------------------- | ---------------------- |
 |      Occasional     |        Moderate        |         Harmful        |
 
-PROTECTION
+
+## PROTECTION
+
 There a variety of commercial tools and services that allow you protect against denial-of-service attacks. Check with your hosting provider to see what options are available - many cloud computing platforms provide simple protection and alerting services for free (https://aws.amazon.com/shield/), with more sophisticated bandwidth management tools available for an extra cost.
 
 If you web-site is build to scale, it will be better able to handle high-traffic scenarios. Some common approaches to achieving scalability include:
