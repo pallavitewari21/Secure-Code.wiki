@@ -3,12 +3,9 @@ Cross-site Request Forgery (CSRF) vulnerabilities can be used to trick a user’
 Any function that your users can perform deliberately is something they can be tricked into performing inadvertently using CSRF. As we all know, in the most malign cases, CSRF attacks can spread themselves as a worm. (A worm is a malicious program that replicates itself in order to spread to other systems. Worms can take the form of executable programs that a user is tricked into downloading and executing. Worms like SAMY make use of cross-site scripting to spread via JavaScript.) 
 
 <b>RISKS</b>
-
-<b>Prevalence:</b> Common
-
-<b>Exploitability:</b> EASY
-
-<b>Impact:</b> Harmful
+| <b>Prevalence:</b>  | <b>Exploitability:</b> | <b>Exploitability:</b> |
+| ------------------- | ---------------------- | ---------------------- |
+|        Common       |          EASY          |         Harmful        |
 
 CSRF attacks in the past have been used to:
 
