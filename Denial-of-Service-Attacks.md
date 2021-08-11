@@ -2,13 +2,10 @@ The best and worst aspect of the how the internet is designed is that every webs
 
 Denial-of-service attacks are designed to make a site unavailable to regular users. Attacks can be launched for political reasons (“hacktivism” or cyber-espionage), in order to extort money, or simply to cause mischief. Sophisticated attackers will use distributed applications to ensure malicious traffic floods a site from many different IP addresses at once, making it very difficult for a defender to filter out all sources.
 
-RISKS
-
-Prevalence: Occasional
-
-Exploitability: Moderate
-
-Impact: Harmful
+<b>RISKS:</b>
+| <b>Prevalence </b>  | <b>Exploitability </b> | <b>Exploitability </b> |
+| ------------------- | ---------------------- | ---------------------- |
+|      Occasional     |        Moderate        |         Harmful        |
 
 PROTECTION
 There a variety of commercial tools and services that allow you protect against denial-of-service attacks. Check with your hosting provider to see what options are available - many cloud computing platforms provide simple protection and alerting services for free (https://aws.amazon.com/shield/), with more sophisticated bandwidth management tools available for an extra cost.
