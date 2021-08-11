@@ -185,24 +185,25 @@ We have a class that eventually gets input from the user via a HTTP request. Thi
               e.printStackTrace();
 		}
               	}
-}
+		}
 
 The method executeCommand calls doStuff.exe (utilizing cmd.exe) via the java.lang.runtime static method getRuntime(). The parameter passed is not validated in any way in this class. We are assuming that the data has not been data validated prior to calling this method. Transactional analysis should have encountered any data validation prior to this point. Inputting “Joe69” would result in the following MS DOS command: doStuff.exe –Joe69
 
 Lets say we input Joe69 & netstat –a we would get the following response: The exe doStuff would execute passing in the User Id Joe69, but then the DOS command netstat would be called. How this works is the passing of the parameter “&” into the application, which in turn is used as a command appender in MS DOS and hence the command after the & character is executed. 
 This wouldn't be true, if the code above was written as (here we assume that doStuff.exe doesn't act as a command interpreter, such as cmd.exe or /bin/sh);
-public class DoStuff {
-public string executeCommand(String userName)
-{	try {
-		String myUid = userName;
-		Runtime rt = Runtime.getRuntime();
-		rt.exec("doStuff.exe " +”-“ +myUid); // Call exe with userID
-	}catch(Exception e)
-		{
-e.printStackTrace();
+
+	public class DoStuff {
+	public string executeCommand(String userName)
+	{	try {
+			String myUid = userName;
+			Runtime rt = Runtime.getRuntime();
+			rt.exec("doStuff.exe " +”-“ +myUid); // Call exe with userID
+		}catch(Exception e)
+			{
+	e.printStackTrace();
+			}
 		}
 	}
-}
 
 Why? (from Java Docs).. More precisely, the given command string is broken into tokens using a StringTokenizer created by the call new StringTokenizer(command) with no further modification of the character categories. The tokens produced by the tokenizer are then placed in the new string array cmdarray, in the same order ...
   
