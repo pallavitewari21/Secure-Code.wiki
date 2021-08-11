@@ -55,7 +55,7 @@ http://example.com/ping.php?address=8.8.8.8%26dir
 
 The shell_exec function executes the following OS command: ping -n 3 8.8.8.8&dir. The & symbol in Windows separates OS commands. As a result, the vulnerable application executes an additional command (dir) and displays the command output (directory listing) on-screen:
 
-              <b>Pinging 8.8.8.8 with 32 bytes of data:</b>
+              **<b>**Pinging 8.8.8.8 with 32 bytes of data:**</b>**
 
               Reply from 8.8.8.8: bytes=32 time=30ms TTL=56
 
@@ -63,11 +63,11 @@ The shell_exec function executes the following OS command: ping -n 3 8.8.8.8&dir
 
               Reply from 8.8.8.8: bytes=32 time=35ms TTL=56
 
-              <b>Ping statistics for 8.8.8.8:</b>
+              **<b>**Ping statistics for 8.8.8.8:**</b>**
 
                 Packets: Sent = 3, Received = 3, Lost = 0 (0% loss),
 
-              <b>Approximate round trip times in milli-seconds:</b>
+              **<b>**Approximate round trip times in milli-seconds:**</b>**
 
                 Minimum = 30ms, Maximum = 35ms, Average = 33ms
 
