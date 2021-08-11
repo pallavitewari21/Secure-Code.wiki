@@ -218,7 +218,7 @@ Demonstration
 Example:
 1.	So here we see a dns lookup page. My demo is not connected online so it wont connect to a dns server, but the idea is whatever you type in, it will do an nslookup or dig type command in the servers shell to return a dns result which it prints to the page
 2.	We know it is using a shell, so what if we did ;ls. In other words: nslookup www.nsa.gov; ls
- 
+![PIC](https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png?raw=true)
 
 3.	;pwd && cd ../../ && ls
  
@@ -252,7 +252,7 @@ More command injection:
  
 
 2.	So what about other commands like ls and pwd?
-![https://github.com/pallavitewari21/Pics-for-Secure-Code/blob/main/Command%20Injection.png](PIC)
+
 
 3.	So submitting ;ls ;pwd in the box gives the pic above where it first lists the directory then tells us what directory we are in. The semicolon is a common character used to concatenate multiple commands together in a shell. You can also try & and | as well.  Lets try something a little more malicious, lets try ;cat /etc/passwd
  
