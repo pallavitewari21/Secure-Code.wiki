@@ -51,13 +51,13 @@ Rails
 Rails 2.0 made storing session data in signed cookies the default, while Rails 4.0 added encryption also. Session storage is fully configurable, though, so you can keep session state on the server-side by customizing initializers/session_store.rb:
 
 
-# Store session state in the database.
+**Store session state in the database.**
 Rails.application.config.session_store = :active_record_store
 
-# Store session state in cookies.
+**Store session state in cookies.**
 Rails.application.config.session_store = :cookie_store
 
-# Store session state in a memcache instance.
+**Store session state in a memcache instance.**
 Rails.application.config.session_store = :mem_cache_store
 
 Cookies will be signed by default. To make sure they are encrypted, set the secret_key_base property in your environmental config.
