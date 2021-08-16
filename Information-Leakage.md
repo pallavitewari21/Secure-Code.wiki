@@ -44,7 +44,7 @@ Configure the session ID parameter by setting SESSION_COOKIE_NAME:
   SESSIONS
 ############
 
-# Cookie name. This can be whatever you want.
+* Cookie name. This can be whatever you want.
 SESSION_COOKIE_NAME = 'session'
 
 The verbosity of error reporting is controlled by the DEBUG flag in the configuration. A value of true prints stack traces on error pages. A false value will return a safe, generic error page, and report errors to administrators by email.
