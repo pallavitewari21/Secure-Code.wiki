@@ -41,7 +41,7 @@ Configure the session ID parameter by setting SESSION_COOKIE_NAME:
 
 
 ############
-# SESSIONS #
+  SESSIONS
 ############
 
 # Cookie name. This can be whatever you want.
