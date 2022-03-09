@@ -161,7 +161,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
          { contents | s }
 
-   Nunjucks
+6. Nunjucks
    
    If auto-escaping is turned on in the environment, Nunjucks will automatically escape tags for safe output:
 
@@ -175,7 +175,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
          {{ contents | escape }}
 
-6. PHP
+7. PHP
    The echo command does not escape HTML by default, which means that any code like the following, which pulls data 
    directly out of the HTTP request, is vulnerable to XSS attacks:
 
