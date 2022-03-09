@@ -85,7 +85,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
 ### Code Samples
 
-1. Django
+**1. Django**
    Templates in Django escape HTML by default, so anything that looks like the following is generally safe:
 
           **{{ contents }}**
@@ -97,7 +97,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
    Note that HTML-escaping can also be turned on or off with the {% autoescape %} tag.
 
-2. Ruby on Rails
+**2. Ruby on Rails**
    
    Rails templates escape HTML by default, so anything that looks like the following is generally safe:
 
@@ -110,7 +110,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
           <%== contents %>
 
-3. Java
+**3. Java**
    Java Server Pages
    Use the c:out tag to safely escape HTML:
 
@@ -126,7 +126,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
    Consider using a third-party library if you need to escape HTML manually.
 
-4. C#
+**4. C#**
    ASP.NET
    Use either of the following functions to safely escape HTML (the <%: form was introduced in ASP.NET 4.0):
 
@@ -140,7 +140,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
    Use HttpUtility.HtmlEncode(...) if you need to escape HTML manually.
 
-5. Node
+**5. Node**
    
    Mustache.js
    
@@ -161,7 +161,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
          { contents | s }
 
-6. Nunjucks
+**6. Nunjucks**
    
    If auto-escaping is turned on in the environment, Nunjucks will automatically escape tags for safe output:
 
@@ -175,7 +175,7 @@ Most modern frameworks will escape dynamic content by default – see the code s
 
          {{ contents | escape }}
 
-7. PHP
+**7. PHP**
    The echo command does not escape HTML by default, which means that any code like the following, which pulls data 
    directly out of the HTTP request, is vulnerable to XSS attacks:
 
