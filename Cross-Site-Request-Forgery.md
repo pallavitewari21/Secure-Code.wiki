@@ -24,11 +24,11 @@ Websites consist of a combination of client-side and server-side code. The clien
 
 These server-side actions can also be triggered by forged HTTP requests, unless you explicitly put in protective measures. A CSRF attack occurs when a malicious actor tricks a victim into clicking on a link, or running some code, that triggers a forged request. (This malicious code is typically hosted on a website owned by the attacker, on another domain – hence the “cross-domain” denomination.) Protecting against CSRF (commonly pronounced “sea-surf”) requires two things: ensuring that GET requests are side-effect free, and ensuring that non-GET requests can only be originated from your client-side code.
 
-### REST
+## REST
 
 Representation State Transfer (REST) is a series of design principles that assign certain types of action (view, create, delete, update) to different HTTP verbs. Following REST-ful designs will keep your code clean and help your site scale. Moreover, REST insists that GET requests are used only to view resources. Keeping your GET requests side-effect free will limit the harm that can be done by maliciously crafted URLs–an attacker will have to work much harder to generate harmful POST requests.
 
-### Anti-Forgery Tokens
+## Anti-Forgery Tokens
 
 Even when edit actions are restricted to non-GET requests, you are not entirely protected. POST requests can still be sent to your site from scripts and pages hosted on other domains. In order to ensure that you only handle valid HTTP requests you need to include a secret and unique token with each HTTP response, and have the server verify that token when it is passed back in subsequent requests that use the POST method (or any other method except GET, in fact.)
 
@@ -56,7 +56,7 @@ A value of Lax permits GET request from a third-party domain to your domain to h
 Many sites require a secondary authentication step, or require re-confirmation of login details when the user performs a sensitive action. (Think of a typical password reset page – usually the user will have to specify their old password before setting a new password.) Not only does this protect users who may accidentally leave themselves logged in on publicly accessible computers, but it also greatly reduces the possibility of CSRF attacks.
 
 ## Code Samples
-<b>Python - Django</b>
+**Python - Django**
 
 To enable CSRF protection in Django, configure your middleware appropriately. Then add anti-forgery tokens to your HTML forms in the following manner:
 
@@ -66,7 +66,7 @@ To enable CSRF protection in Django, configure your middleware appropriately. Th
 
 Tokens can be checked using a pre-processor, or manually.
 
-<b>Ruby - Rails</b>
+**Ruby - Rails**
 
 Rails includes CSRF counter-measures out-of-the-box. Protecting against CSRF is usually as simple as adding the following snippet in your Rails controller:
 
@@ -76,7 +76,7 @@ Rails will handle the rest of the logic – CSRF tokens will be included in any 
 
 http://guides.rubyonrails.org/security.html#csrf-countermeasures
 
-<b>Java</b>
+**Java**
 
 OWASP has a standard library for CSRF protection in Java. 
 
@@ -86,7 +86,7 @@ If you need stateless sessions review the link below:
 
 https://blog.jdriven.com/2014/10/stateless-spring-security-part-1-stateless-csrf-protection/
 
-<b>C#</b>
+**C#**
 
 OWASP has a standard library for CSRF protection in .NET.
 https://www.owasp.org/index.php/.Net_CSRF_Guard
@@ -95,14 +95,14 @@ https://www.owasp.org/index.php/.Net_CSRF_Guard
 
 The express/csurf library implements CSRF protection for Express. https://github.com/expressjs/csurf
 
-<b>PHP</b>
+**PHP**
 
 OWASP has a description of how to implement CSRF protection in PHP.
 
 https://www.owasp.org/index.php/PHP_CSRF_Guard
 
 
-### Further Reading
+## Further Reading
 
 https://www.acunetix.com/websitesecurity/csrf-attacks/?utm_source=hacksplaining&utm_medium=post&utm_campaign=articlelink
 
